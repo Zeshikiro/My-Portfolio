@@ -3,10 +3,16 @@
 import { motion } from "framer-motion";
 import { Wrench, Cpu, Database, TerminalSquare, Bot } from "lucide-react";
 
+type SkillLevel =
+  | "Basic"
+  | "Intermediate"
+  | "Knowledgeable"
+  | "Proficient"
+  | "Highly Experienced";
+
 type SkillItem = {
   name: string;
   color: string;
-  level: string;
   width: number;
 };
 
@@ -17,22 +23,30 @@ type SkillCategory = {
   skills: SkillItem[];
 };
 
+function getSkillLevel(width: number): SkillLevel {
+  if (width <= 20) return "Basic";
+  if (width <= 40) return "Intermediate";
+  if (width <= 60) return "Knowledgeable";
+  if (width <= 80) return "Proficient";
+  return "Highly Experienced";
+}
+
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Database Administration",
     icon: Database,
     skills: [
-      { name: "MySQL", color: "#00758f", level: "Proficient", width: 75 },
-      { name: "Relational Design", color: "#f89820", level: "Proficient", width: 70 },
-      { name: "SQL Querying", color: "#e44d26", level: "Proficient", width: 75 },
+      { name: "MySQL", color: "#00758f", width: 49 },
+      { name: "Relational Design", color: "#f89820", width: 26 },
+      { name: "SQL Querying", color: "#e44d26", width: 47 },
     ],
   },
   {
     title: "Linux & Systems",
     icon: TerminalSquare,
     skills: [
-      { name: "Ubuntu Linux", color: "#E95420", level: "Proficient", width: 80 },
-      { name: "Command Line (CLI)", color: "#38bdf8", level: "Proficient", width: 75 },
+      { name: "Ubuntu Linux", color: "#E95420", width: 57 },
+      { name: "Command Line (CLI)", color: "#38bdf8", width: 76 },
     ],
   },
   {
@@ -40,36 +54,35 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: "2 full system units built & set up",
     icon: Cpu,
     skills: [
-      { name: "PC Assembly & Setup", color: "#a78bfa", level: "Proficient", width: 75 },
-      { name: "Hardware Troubleshooting", color: "#c084fc", level: "Proficient", width: 70 },
-      { name: "OS & Driver Config", color: "#818cf8", level: "Proficient", width: 75 },
+      { name: "PC Assembly", color: "#a78bfa", width: 95 },
+      { name: "Hardware Troubleshooting", color: "#c084fc", width: 69 },
     ],
   },
   {
     title: "AI & Emerging Tech",
     icon: Bot,
     skills: [
-      { name: "Prompt Engineering", color: "#10b981", level: "Advanced", width: 85 },
-      { name: "AI-Assisted Dev", color: "#8b5cf6", level: "Proficient", width: 80 },
-      { name: "AI Workflows", color: "#3b82f6", level: "Proficient", width: 75 },
+      { name: "Prompt Engineering", color: "#10b981", width: 96 },
+      { name: "AI-Assisted Dev", color: "#8b5cf6", width: 87 },
+      { name: "AI Workflows", color: "#3b82f6", width: 84 },
     ],
   },
   {
     title: "Tools & Productivity",
     icon: Wrench,
     skills: [
-      { name: "Git & GitHub", color: "#F05032", level: "Basic", width: 60 },
-      { name: "Microsoft Office", color: "#2B579A", level: "Proficient", width: 80 },
+      { name: "Git & GitHub", color: "#F05032", width: 98 },
+      { name: "Microsoft Office", color: "#2B579A", width: 64 },
     ],
   },
 ];
 
-const badgeColors: Record<string, string> = {
-  Foundational: "bg-[var(--color-accent-secondary)]/15 text-[var(--color-accent-secondary)]",
-  Basic: "bg-[var(--color-accent-primary)]/15 text-[var(--color-accent-primary)]",
-  Learning: "bg-[var(--color-accent-tertiary)]/15 text-[var(--color-accent-tertiary)]",
+const badgeColors: Record<SkillLevel, string> = {
+  Basic: "bg-[var(--color-text-muted)]/15 text-[var(--color-text-secondary)]",
+  Intermediate: "bg-[var(--color-accent-tertiary)]/15 text-[var(--color-accent-tertiary)]",
+  Knowledgeable: "bg-[var(--color-accent-primary)]/15 text-[var(--color-accent-primary)]",
   Proficient: "bg-[var(--color-accent-secondary)]/15 text-[var(--color-accent-secondary)]",
-  Advanced: "bg-[var(--color-accent-primary)]/20 text-[var(--color-accent-primary)]",
+  "Highly Experienced": "bg-gradient-primary text-white",
 };
 
 export default function Skills() {
@@ -122,35 +135,41 @@ export default function Skills() {
                 </div>
 
                 <div className="space-y-6">
-                  {category.skills.map((skill) => (
-                    <div key={skill.name} className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 font-medium">
+                  {category.skills.map((skill) => {
+                    const level = getSkillLevel(skill.width);
+                    return (
+                      <div key={skill.name} className="flex flex-col gap-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 font-medium min-w-0">
+                            <span
+                              className="w-3 h-3 rounded-full block shrink-0"
+                              style={{ backgroundColor: skill.color }}
+                            />
+                            <span className="truncate">{skill.name}</span>
+                          </div>
                           <span
-                            className="w-3 h-3 rounded-full block"
-                            style={{ backgroundColor: skill.color }}
-                          />
-                          <span>{skill.name}</span>
+                            className={`text-xs px-2.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 ${badgeColors[level]}`}
+                          >
+                            {level}
+                          </span>
                         </div>
-                        <span
-                          className={`text-xs px-2.5 py-1 rounded-full font-medium ${
-                            badgeColors[skill.level] || badgeColors.Basic
-                          }`}
-                        >
-                          {skill.level}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <div className="h-1.5 flex-1 bg-[var(--color-bg-surface-hover)] rounded-full overflow-hidden">
+                            <motion.div
+                              className="h-full bg-gradient-primary rounded-full"
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${skill.width}%` }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+                            />
+                          </div>
+                          <span className="text-[11px] font-mono text-[var(--color-text-muted)] w-8 text-right shrink-0">
+                            {skill.width}%
+                          </span>
+                        </div>
                       </div>
-                      <div className="h-1.5 w-full bg-[var(--color-bg-surface-hover)] rounded-full overflow-hidden">
-                        <motion.div
-                          className="h-full bg-gradient-primary rounded-full"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.width}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </motion.div>
             ))}
