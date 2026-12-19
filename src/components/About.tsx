@@ -37,7 +37,7 @@ export default function About() {
           <div className="grid md:grid-cols-2 gap-16 items-start">
             <motion.div variants={itemVariants} className="space-y-6 text-[var(--color-text-secondary)] text-lg leading-relaxed">
               <p>
-                Hi there! I&apos;m <strong className="text-[var(--color-text-primary)] text-[var(--color-accent-primary)] font-medium">John Ryan Nicolas</strong>, an IT student at{" "}
+                Hi there! I&apos;m <strong className="text-[var(--color-accent-primary)] font-medium">John Ryan Nicolas</strong>, an IT student at{" "}
                 <strong className="text-[var(--color-text-primary)] font-medium">Pampanga State Agricultural University</strong> with a passion for
                 building meaningful digital experiences. I served as the{" "}
                 <strong className="text-[var(--color-text-primary)] font-medium">Lead Developer</strong> of STEP-UP — an Augmented Reality mobile
@@ -58,7 +58,7 @@ export default function About() {
                 { icon: Users, number: 1, suffix: "", label: "Lead Developer Role" },
                 { icon: Code, number: 12, suffix: "+", label: "Technologies" },
                 { icon: FolderOpen, number: 3, suffix: "+", label: "Projects" },
-              ].map((stat, i) => (
+              ].map((stat) => (
                 <motion.div
                   key={stat.label}
                   variants={itemVariants}

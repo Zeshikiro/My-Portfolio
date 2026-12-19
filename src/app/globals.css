@@ -198,9 +198,13 @@ html[data-theme="dark"] {
   background-color: color-mix(in srgb, var(--color-accent-secondary) 10%, transparent);
 }
 .lounge-hotspot .lounge-tip { opacity: 0; transform: translate(-50%, 4px); transition: opacity 0.15s, transform 0.15s; }
+.lounge-hotspot .lounge-tip.lounge-tip-edge { transform: translate(0, 4px); }
 .lounge-hotspot:hover .lounge-tip,
 .lounge-hotspot:focus-visible .lounge-tip,
 .lounge-hotspot[data-near="true"] .lounge-tip { opacity: 1; transform: translate(-50%, 0); }
+.lounge-hotspot:hover .lounge-tip.lounge-tip-edge,
+.lounge-hotspot:focus-visible .lounge-tip.lounge-tip-edge,
+.lounge-hotspot[data-near="true"] .lounge-tip.lounge-tip-edge { transform: translate(0, 0); }
 
 /* Item effects (one-shot; replayed by remounting with a new key). */
 @keyframes lounge-rustle {

@@ -273,10 +273,12 @@ export default function Lounge() {
           setRoomFx((prev) => ({ ...prev, neon: now }));
           if (item.shared) send("fx", { id: selfId, item: item.id });
           break;
-        case "poster":
-          showBubble(selfId, nextFunFact());
-          pushMessage({ key: nextKey("sys"), kind: "system", text: `📋 ${FUN_FACTS[0]}`, ts: now });
+        case "poster": {
+          const fact = nextFunFact();
+          showBubble(selfId, fact);
+          pushMessage({ key: nextKey("sys"), kind: "system", text: `📋 ${fact}`, ts: now });
           break;
+        }
         case "server":
           setRoomFx((prev) => ({ ...prev, server: now }));
           addSystem("⚡ SELECT * FROM server_rack; — 6 rows returned.");
@@ -293,14 +295,26 @@ export default function Lounge() {
           if (item.shared) send("fx", { id: selfId, item: item.id });
           break;
         case "sit":
-          if (me) me.sitting = !me.sitting;
+          if (me) {
+            me.sitting = !me.sitting;
+            if (liveRef.current) {
+              channelRef.current?.track({
+                name: profile.name,
+                avatar: profile.avatar,
+                x: me.x,
+                y: me.y,
+                dir: me.dir,
+                sit: me.sitting,
+              } satisfies PresenceMeta);
+            }
+          }
           break;
         case "exit":
           setShowExitPrompt(true);
           break;
       }
     },
-    [selfId, day, addSystem, pushMessage, showBubble, showEmote, send],
+    [selfId, day, profile, addSystem, pushMessage, showBubble, showEmote, send],
   );
 
   /** Called when a hotspot is clicked. Sets the avatar's target to the spot,
@@ -364,7 +378,10 @@ export default function Lounge() {
         list.push({ id, name: maskProfanity(name), avatar: getAvatar(m.avatar).id });
         names.set(id, maskProfanity(name));
         seen.add(id);
-        if (id !== selfId) ensureSim(id, clampX(m.x), clampY(m.y), m.dir === "left" ? "left" : "right");
+        if (id !== selfId) {
+          const rs = ensureSim(id, clampX(m.x), clampY(m.y), m.dir === "left" ? "left" : "right");
+          rs.sitting = Boolean(m.sit);
+        }
       }
       for (const id of [...simMap.keys()]) if (id !== selfId && !seen.has(id)) simMap.delete(id);
       if (!seen.has(selfId)) list.push({ id: selfId, ...profile });
@@ -531,7 +548,7 @@ export default function Lounge() {
         if (needTrack && liveRef.current && now - lastTrack >= TRACK_INTERVAL_MS) {
           needTrack = false;
           lastTrack = now;
-          channelRef.current?.track({ name: profile.name, avatar: profile.avatar, x: me.x, y: me.y, dir: me.dir });
+          channelRef.current?.track({ name: profile.name, avatar: profile.avatar, x: me.x, y: me.y, dir: me.dir, sit: me.sitting });
         }
       }
       raf = requestAnimationFrame(frame);
@@ -567,6 +584,16 @@ export default function Lounge() {
     },
     [selfId, showEmote, send],
   );
+
+  // Close exit prompt on Escape
+  useEffect(() => {
+    if (!showExitPrompt) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowExitPrompt(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showExitPrompt]);
 
   // Keyboard: WASD/arrows to walk, Enter to chat, Esc to leave the chat box, 1-6 for emotes.
   useEffect(() => {
@@ -702,7 +729,17 @@ export default function Lounge() {
                     height: `${(item.hit.h / WORLD.h) * 100}%`,
                   }}
                 >
-                  <span className="lounge-tip absolute bottom-full left-1/2 mb-1 px-2 py-0.5 rounded-md bg-black/80 text-white text-[clamp(7px,1cqw,11px)] whitespace-nowrap font-mono pointer-events-none">
+                  <span
+                    className={`lounge-tip absolute px-2 py-0.5 rounded-md bg-black/80 text-white text-[clamp(7px,1cqw,11px)] whitespace-nowrap font-mono pointer-events-none ${
+                      item.hit.y < 80 ? "top-full mt-1" : "bottom-full mb-1"
+                    } ${
+                      item.hit.x < 100
+                        ? "left-0 lounge-tip-edge"
+                        : item.hit.x + item.hit.w > 900
+                          ? "right-0 lounge-tip-edge"
+                          : "left-1/2"
+                    }`}
+                  >
                     {item.hint}
                   </span>
                 </div>
@@ -754,12 +791,14 @@ export default function Lounge() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setShowExitPrompt(false)}
             className="fixed inset-0 z-[3100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           >
             <motion.div
               initial={{ y: 20, scale: 0.96 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: 10, scale: 0.98 }}
+              onClick={(e) => e.stopPropagation()}
               className="w-full max-w-sm rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-bg-surface)] p-6 shadow-2xl text-center"
             >
               <div className="text-3xl mb-3">🚪</div>

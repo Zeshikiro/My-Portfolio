@@ -7,6 +7,8 @@ import { Terminal as TerminalIcon, X } from "lucide-react";
 import { ALL_TABS, findTabByName } from "@/lib/tabs";
 
 const hl = (s: string) => `<span class="text-[var(--color-accent-primary)]">${s}</span>`;
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const COMMANDS: Record<string, string> = {
   help: `Available commands:
@@ -67,9 +69,16 @@ export default function Terminal() {
   }, [lines, scrollToBottom]);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 150);
-    }
+    if (!isOpen) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 150);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [isOpen]);
 
   const addLine = (html: string) => {
@@ -84,7 +93,7 @@ export default function Terminal() {
 
     // Echo the prompt
     addLine(
-      `<span class="text-[var(--color-accent-secondary)]">guest@jrn-portfolio:~$</span> ${cmd}`
+      `<span class="text-[var(--color-accent-secondary)]">guest@jrn-portfolio:~$</span> ${esc(raw)}`
     );
 
     if (!cmd) return;
@@ -107,7 +116,7 @@ export default function Terminal() {
         setIsOpen(false);
         return;
       } else {
-        addLine(`cd: no such file or directory: ${target}`);
+        addLine(`cd: no such file or directory: ${esc(target)}`);
         return;
       }
     }
@@ -120,7 +129,7 @@ export default function Terminal() {
         setIsOpen(false);
         return;
       } else {
-        addLine(`ERROR 1146 (42S02): Table 'portfolio.${target}' doesn't exist`);
+        addLine(`ERROR 1146 (42S02): Table 'portfolio.${esc(target)}' doesn't exist`);
         return;
       }
     }
@@ -130,7 +139,7 @@ export default function Terminal() {
       addLine(response);
     } else {
       addLine(
-        `Command not found: ${cmd}. Type <span class="text-[var(--color-accent-primary)]">help</span> for available commands.`
+        `Command not found: ${esc(cmd)}. Type <span class="text-[var(--color-accent-primary)]">help</span> for available commands.`
       );
     }
   };

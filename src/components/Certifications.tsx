@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { Award, ChevronDown, Code, HeartHandshake, Shield, Building2, Calendar, ZoomIn, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { Award, ChevronDown, Code, HeartHandshake, Shield, Building2, Calendar, ZoomIn, X, type LucideIcon } from "lucide-react";
 
 type Cert = {
   id: string;
@@ -16,7 +17,7 @@ type Cert = {
 type CertCategory = {
   id: string;
   title: string;
-  icon: any;
+  icon: LucideIcon;
   certs: Cert[];
 };
 
@@ -136,6 +137,15 @@ export default function Certifications() {
   const [openCategory, setOpenCategory] = useState<string>("");
   const [selectedCert, setSelectedCert] = useState<Cert | null>(null);
 
+  useEffect(() => {
+    if (!selectedCert) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedCert(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedCert]);
+
   const containerVariants: import("framer-motion").Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
@@ -208,16 +218,19 @@ export default function Certifications() {
                       >
                         <div className="p-6 md:p-8 grid md:grid-cols-2 gap-6">
                           {category.certs.map((cert) => (
-                            <div 
-                              key={cert.id} 
+                            <button
+                              type="button"
+                              key={cert.id}
                               onClick={() => setSelectedCert(cert)}
-                              className="bg-[var(--color-bg-primary)] rounded-xl overflow-hidden border border-[var(--color-glass-border)] hover:border-[var(--color-accent-primary)] transition-all duration-300 hover:-translate-y-1 hover:shadow-glow group cursor-pointer"
+                              className="text-left bg-[var(--color-bg-primary)] rounded-xl overflow-hidden border border-[var(--color-glass-border)] hover:border-[var(--color-accent-primary)] transition-all duration-300 hover:-translate-y-1 hover:shadow-glow group cursor-pointer"
                             >
                               <div className="h-48 overflow-hidden bg-[var(--color-bg-surface-hover)] relative">
-                                <img
+                                <Image
                                   src={cert.image}
                                   alt={cert.title}
-                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                  fill
+                                  sizes="(min-width: 768px) 45vw, 100vw"
+                                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
                                   <ZoomIn size={32} className="text-white" />
@@ -225,13 +238,13 @@ export default function Certifications() {
                               </div>
                               <div className="p-5">
                                 <h4 className="font-heading font-bold text-lg mb-2">{cert.title}</h4>
-                                <div className="flex items-center gap-4 text-sm text-[var(--color-text-secondary)] mb-3">
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--color-text-secondary)] mb-3">
                                   <div className="flex items-center gap-1">
-                                    <Building2 size={14} className="text-[var(--color-accent-primary)]" />
+                                    <Building2 size={14} className="text-[var(--color-accent-primary)] shrink-0" />
                                     <span>{cert.org}</span>
                                   </div>
                                   <div className="flex items-center gap-1">
-                                    <Calendar size={14} className="text-[var(--color-accent-primary)]" />
+                                    <Calendar size={14} className="text-[var(--color-accent-primary)] shrink-0" />
                                     <span>{cert.date}</span>
                                   </div>
                                 </div>
@@ -239,7 +252,7 @@ export default function Certifications() {
                                   {cert.desc}
                                 </p>
                               </div>
-                            </div>
+                            </button>
                           ))}
                         </div>
                       </motion.div>
@@ -269,17 +282,21 @@ export default function Certifications() {
               className="relative max-w-4xl w-full bg-[var(--color-bg-surface)] rounded-2xl overflow-hidden border border-[var(--color-glass-border)] shadow-2xl flex flex-col max-h-[90vh]"
             >
               <button
+                type="button"
+                aria-label="Close certificate"
                 onClick={() => setSelectedCert(null)}
-                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-[var(--color-accent-primary)] transition-colors backdrop-blur-md"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[var(--color-accent-primary)] transition-colors backdrop-blur-md"
               >
                 <X size={20} />
               </button>
-              
-              <div className="relative flex-1 bg-black overflow-hidden flex items-center justify-center p-4 min-h-[40vh]">
-                <img
+
+              <div className="relative w-full h-[50vh] sm:h-[60vh] bg-black overflow-hidden">
+                <Image
                   src={selectedCert.image}
                   alt={selectedCert.title}
-                  className="max-w-full max-h-[60vh] object-contain"
+                  fill
+                  sizes="(min-width: 1024px) 896px, 95vw"
+                  className="object-contain p-3 sm:p-4"
                 />
               </div>
               

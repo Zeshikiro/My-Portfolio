@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu } from "lucide-react";
@@ -10,44 +10,67 @@ import { ALL_TABS, findTab } from "@/lib/tabs";
 
 const STORAGE_KEY = "jrn.sidebarOpen";
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const SIDEBAR_EVENT = "jrn-sidebar";
+
+function subscribeDesktop(cb: () => void) {
+  const mq = window.matchMedia(DESKTOP_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function subscribeSidebarPref(cb: () => void) {
+  window.addEventListener(SIDEBAR_EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(SIDEBAR_EVENT, cb);
+    window.removeEventListener("storage", cb);
+  };
+}
+
+function getSidebarPrefSnapshot() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === null ? true : saved === "1";
+  } catch {
+    return true;
+  }
+}
+
+function setSidebarPref(open: boolean) {
+  try {
+    localStorage.setItem(STORAGE_KEY, open ? "1" : "0");
+  } catch {
+    /* ignore blocked storage */
+  }
+  window.dispatchEvent(new Event(SIDEBAR_EVENT));
+}
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const tab = findTab(pathname);
 
-  // `null` until mounted, so the server render and first client render match.
-  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
-  const [desktopOpen, setDesktopOpen] = useState(true);
+  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, () => null);
+  const desktopOpen = useSyncExternalStore(subscribeSidebarPref, getSidebarPrefSnapshot, () => true);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_QUERY);
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved !== null) setDesktopOpen(saved === "1");
-    setIsDesktop(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   const open = isDesktop === null ? false : isDesktop ? desktopOpen : mobileOpen;
 
   const toggle = useCallback(() => {
     if (isDesktop) {
-      setDesktopOpen((prev) => {
-        localStorage.setItem(STORAGE_KEY, prev ? "0" : "1");
-        return !prev;
-      });
+      setSidebarPref(!desktopOpen);
     } else {
       setMobileOpen((prev) => !prev);
     }
-  }, [isDesktop]);
+  }, [isDesktop, desktopOpen]);
 
   const close = useCallback(() => {
     if (isDesktop) {
-      setDesktopOpen(false);
-      localStorage.setItem(STORAGE_KEY, "0");
+      setSidebarPref(false);
     } else {
       setMobileOpen(false);
     }
@@ -58,9 +81,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (!isDesktop) setMobileOpen(false);
   }, [isDesktop]);
 
-  // Keyboard shortcuts: 1–8 jump to tabs, "m" toggles the menu.
+  // Keyboard shortcuts: 1–8 jump to tabs, "m" toggles the menu, Escape closes mobile drawer.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isDesktop && mobileOpen) {
+        setMobileOpen(false);
+        return;
+      }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
@@ -76,11 +103,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router, toggle]);
+  }, [router, toggle, isDesktop, mobileOpen]);
 
   // Lock page scroll behind the mobile drawer.
   useEffect(() => {
     document.body.style.overflow = !isDesktop && mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isDesktop, mobileOpen]);
 
   const offset = isDesktop && desktopOpen ? SIDEBAR_WIDTH : 0;
@@ -156,4 +186,3 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     </>
   );
 }
-

@@ -43,7 +43,7 @@ export default function Projects() {
             {/* Glow effect */}
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[var(--color-accent-primary)]/10 blur-[100px] rounded-full pointer-events-none" />
             
-            <div className="absolute top-6 right-6 bg-[var(--color-accent-primary)] text-white text-sm font-medium px-4 py-1.5 rounded-full flex items-center gap-1.5 z-10">
+            <div className="inline-flex mb-4 sm:mb-0 sm:absolute sm:top-6 sm:right-6 bg-[var(--color-accent-primary)] text-white text-sm font-medium px-4 py-1.5 rounded-full items-center gap-1.5 z-10">
               <Star size={14} fill="currentColor" />
               <span>Capstone Project</span>
             </div>
@@ -86,6 +86,7 @@ export default function Projects() {
                     src="/Photos/step-up.png"
                     alt="STEP-UP App Start Screen"
                     fill
+                    sizes="240px"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   {/* Overlay for realism */}
@@ -103,7 +104,7 @@ export default function Projects() {
                 <div className="w-12 h-12 flex items-center justify-center text-[var(--color-accent-primary)]">
                   <Globe size={36} strokeWidth={1.5} />
                 </div>
-                <a href="https://step-up-actual.vercel.app/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--color-bg-surface-hover)] flex items-center justify-center hover:bg-[var(--color-accent-primary)] hover:text-white transition-colors text-[var(--color-text-secondary)]">
+                <a href="https://step-up-actual.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Project Website" className="w-10 h-10 rounded-full bg-[var(--color-bg-surface-hover)] flex items-center justify-center hover:bg-[var(--color-accent-primary)] hover:text-white transition-colors text-[var(--color-text-secondary)]">
                   <ExternalLink size={18} />
                 </a>
               </div>
@@ -127,7 +128,7 @@ export default function Projects() {
                 <div className="w-12 h-12 flex items-center justify-center text-[var(--color-accent-primary)]">
                   <FaGithub size={36} />
                 </div>
-                <a href="https://github.com/Zeshikiro" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--color-bg-surface-hover)] flex items-center justify-center hover:bg-[var(--color-accent-primary)] hover:text-white transition-colors text-[var(--color-text-secondary)]">
+                <a href="https://github.com/Zeshikiro" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub Profile" className="w-10 h-10 rounded-full bg-[var(--color-bg-surface-hover)] flex items-center justify-center hover:bg-[var(--color-accent-primary)] hover:text-white transition-colors text-[var(--color-text-secondary)]">
                   <ExternalLink size={18} />
                 </a>
               </div>

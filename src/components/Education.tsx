@@ -60,14 +60,14 @@ export default function Education() {
         </div>
 
         <motion.div
-          className="relative pl-8 md:pl-0"
+          className="relative pl-14 md:pl-0"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={containerVariants}
         >
           {/* Vertical Line */}
-          <div className="absolute left-[39px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-primary rounded-full opacity-30" />
+          <div className="absolute left-[18px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-primary rounded-full opacity-30" />
 
           {timelineData.map((item, index) => {
             const isEven = index % 2 === 0;
@@ -80,7 +80,7 @@ export default function Education() {
                 }`}
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-[-40px] md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center text-white shadow-glow z-10 border-4 border-[var(--color-bg-surface)]">
+                <div className="absolute left-[-56px] md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center text-white shadow-glow z-10 border-4 border-[var(--color-bg-surface)]">
                   <item.icon size={18} />
                 </div>
 

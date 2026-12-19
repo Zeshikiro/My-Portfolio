@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Camera, Calendar, X, Maximize2 } from "lucide-react";
@@ -30,6 +30,15 @@ const GALLERY: GalleryItem[] = [
 
 export default function Gallery() {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   const containerVariants: import("framer-motion").Variants = {
     hidden: { opacity: 0 },
@@ -142,7 +151,7 @@ export default function Gallery() {
 
             <button
               onClick={() => setSelected(null)}
-              className="absolute top-6 right-6 z-10 w-12 h-12 rounded-full bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] flex items-center justify-center hover:bg-[var(--color-accent-primary)] transition-colors"
+              className="absolute top-3 right-3 sm:top-6 sm:right-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] flex items-center justify-center hover:bg-[var(--color-accent-primary)] hover:text-white transition-colors"
               aria-label="Close"
             >
               <X size={24} />

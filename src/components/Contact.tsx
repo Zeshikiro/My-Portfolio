@@ -105,6 +105,8 @@ export default function Contact() {
                   <input
                     type="text"
                     required
+                    autoComplete="name"
+                    aria-label="Your Name"
                     value={formData.name}
                     onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                     placeholder="Your Name"
@@ -118,6 +120,8 @@ export default function Contact() {
                   <input
                     type="email"
                     required
+                    autoComplete="email"
+                    aria-label="Your Email"
                     value={formData.email}
                     onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="Your Email"
@@ -131,6 +135,7 @@ export default function Contact() {
                   <textarea
                     required
                     rows={5}
+                    aria-label="Your Message"
                     value={formData.message}
                     onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                     placeholder="Your Message"

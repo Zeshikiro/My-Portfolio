@@ -17,13 +17,14 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
     const timeout = setTimeout(() => {
       const currentTitle = TITLES[titleIndex];
-      
+
       if (!isDeleting) {
         setText(currentTitle.substring(0, text.length + 1));
         if (text === currentTitle) {
-          setTimeout(() => setIsDeleting(true), 1500);
+          pauseTimer = setTimeout(() => setIsDeleting(true), 1500);
         }
       } else {
         setText(currentTitle.substring(0, text.length - 1));
@@ -34,7 +35,10 @@ export default function Hero() {
       }
     }, isDeleting ? 50 : 100);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [text, isDeleting, titleIndex]);
 
   const containerVariants: import("framer-motion").Variants = {

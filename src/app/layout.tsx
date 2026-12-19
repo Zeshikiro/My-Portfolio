@@ -28,7 +28,16 @@ export const metadata: Metadata = {
     default: "John Ryan Nicolas | IT Student & Developer",
     template: "%s | John Ryan Nicolas",
   },
-  description: "Portfolio of John Ryan Nicolas, IT Student and Developer.",
+  description:
+    "Portfolio of John Ryan Nicolas — 4th-year BSIT student focused on databases (MySQL/SQL), Linux, computer hardware, and AI-assisted development.",
+  openGraph: {
+    title: "John Ryan Nicolas | IT Student & Developer",
+    description:
+      "Projects, skills, certifications, resume, and an interactive multiplayer lounge.",
+    url: "https://jrn-portfolio.vercel.app/",
+    siteName: "John Ryan Nicolas Portfolio",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
