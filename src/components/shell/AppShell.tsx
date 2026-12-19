@@ -149,7 +149,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </span>
         </header>
 
-        <main className={`flex-1 ${pathname === "/play" ? "overflow-hidden" : "pb-10"}`}>{children}</main>
+        <main className={`flex-1 ${pathname === "/play" ? "pb-10 lg:pb-0 lg:overflow-hidden" : "pb-10"}`}>{children}</main>
       </motion.div>
 
       <StatusBar offset={offset} />

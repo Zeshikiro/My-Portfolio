@@ -647,7 +647,7 @@ export default function Lounge() {
   };
 
   return (
-    <section className="flex flex-col h-[calc(100dvh-64px-28px)] overflow-hidden">
+    <section className="flex flex-col min-h-[calc(100dvh-64px-28px)] lg:h-[calc(100dvh-64px-28px)] lg:overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 px-4 sm:px-6 py-2 shrink-0">
         {joined && <StatusPill status={status} count={players.length} />}
         {joined && (
@@ -663,11 +663,12 @@ export default function Lounge() {
 
       <div className="flex-1 min-h-0 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-3 px-4 sm:px-6 pb-2">
         <div className="flex flex-col min-h-0">
-          <div
-            ref={roomRef}
-            onPointerDown={onRoomPointer}
-            className="@container relative w-full flex-1 min-h-0 rounded-2xl overflow-hidden border border-[var(--color-glass-border)] bg-[#14121b] select-none touch-none cursor-pointer"
-          >
+          <div className="lg:flex-1 lg:min-h-0 flex items-center justify-center">
+            <div
+              ref={roomRef}
+              onPointerDown={onRoomPointer}
+              className="@container relative w-full aspect-[1000/625] lg:w-[min(100%,calc((100dvh-200px)*1.6))] rounded-2xl overflow-hidden border border-[var(--color-glass-border)] bg-[#14121b] select-none touch-none cursor-pointer"
+            >
               <RoomDecor
                 day={day}
                 fx={roomFx}
@@ -707,6 +708,7 @@ export default function Lounge() {
                 </div>
               ))}
             </div>
+          </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-2 shrink-0">
               {EMOTES.map((e, i) => (
@@ -721,8 +723,11 @@ export default function Lounge() {
                   {e}
                 </button>
               ))}
-              <p className="ml-auto font-mono text-[11px] text-[var(--color-text-muted)]">
+              <p className="hidden sm:block ml-auto font-mono text-[11px] text-[var(--color-text-muted)]">
                 click / WASD to walk · Enter to chat · 1-6 emotes
+              </p>
+              <p className="sm:hidden w-full font-mono text-[10px] text-[var(--color-text-muted)]">
+                tap to walk · tap items to interact
               </p>
             </div>
           </div>

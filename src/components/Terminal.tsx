@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Terminal as TerminalIcon, X } from "lucide-react";
 import { ALL_TABS, findTabByName } from "@/lib/tabs";
 
@@ -41,6 +41,8 @@ type Line = { id: number; html: string };
 
 export default function Terminal() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isLounge = pathname === "/play";
   const [isOpen, setIsOpen] = useState(false);
   const [lines, setLines] = useState<Line[]>([
     { id: 0, html: "Welcome to JRN OS v1.0.0" },
@@ -138,7 +140,9 @@ export default function Terminal() {
       {/* Floating toggle button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full bg-gradient-primary text-white flex items-center justify-center shadow-glow hover:scale-110 transition-transform"
+        className={`fixed right-4 sm:right-6 z-[100] w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-primary text-white flex items-center justify-center shadow-glow hover:scale-110 transition-transform ${
+          isLounge ? "bottom-[6.5rem]" : "bottom-10 sm:bottom-11"
+        }`}
         aria-label="Open Terminal"
       >
         <TerminalIcon size={22} />
@@ -177,6 +181,7 @@ export default function Terminal() {
                 </span>
                 <button
                   onClick={() => setIsOpen(false)}
+                  aria-label="Close terminal"
                   className="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
                 >
                   <X size={16} />
@@ -187,7 +192,7 @@ export default function Terminal() {
               <div
                 ref={bodyRef}
                 onClick={() => inputRef.current?.focus()}
-                className="bg-[var(--color-bg-primary)] h-[400px] overflow-y-auto p-5 font-mono text-sm leading-relaxed cursor-text"
+                className="bg-[var(--color-bg-primary)] h-[min(400px,60dvh)] overflow-y-auto p-3 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed cursor-text"
               >
                 {lines.map((line) => (
                   <div
@@ -199,8 +204,11 @@ export default function Terminal() {
 
                 {/* Input line */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[var(--color-accent-secondary)] whitespace-nowrap">
+                  <span className="text-[var(--color-accent-secondary)] whitespace-nowrap hidden sm:inline">
                     guest@jrn-portfolio:~$
+                  </span>
+                  <span className="text-[var(--color-accent-secondary)] whitespace-nowrap sm:hidden">
+                    ~$
                   </span>
                   <input
                     ref={inputRef}
@@ -208,7 +216,7 @@ export default function Terminal() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleCommand}
-                    className="flex-1 bg-transparent text-[var(--color-text-primary)] outline-none caret-[var(--color-accent-primary)] font-mono text-sm"
+                    className="flex-1 min-w-0 bg-transparent text-[var(--color-text-primary)] outline-none caret-[var(--color-accent-primary)] font-mono text-xs sm:text-sm"
                     spellCheck={false}
                     autoComplete="off"
                   />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { MousePointer2, Bot } from "lucide-react";
 import {
   applyAvatarCursor, clearAvatarCursor,
@@ -13,6 +14,8 @@ import {
  * avatar cursor and default pointer.
  */
 export default function CursorToggle() {
+  const pathname = usePathname();
+  const isLounge = pathname === "/play";
   // Lazy init: read localStorage once on first render (client-only, ssr:false).
   const [avatarId, setAvatarId] = useState<string | null>(loadCursorPref);
 
@@ -50,7 +53,11 @@ export default function CursorToggle() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-[2000] flex items-center gap-1.5">
+    <div
+      className={`fixed right-[4.5rem] sm:right-24 z-[2000] flex items-center gap-1.5 ${
+        isLounge ? "bottom-[6.5rem]" : "bottom-11 sm:bottom-12"
+      }`}
+    >
       <button
         type="button"
         onClick={toggle}

@@ -50,7 +50,7 @@ export default function ChatPanel({ messages, players, selfId, inputRef, onSend,
   return (
     // On desktop the inner panel is absolutely positioned so it matches the room's
     // height instead of growing with the message list.
-    <div className="relative h-[380px] lg:h-auto">
+    <div className="relative h-[340px] sm:h-[380px] lg:h-auto">
       <div className="absolute inset-0 flex flex-col rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-glass-bg)] backdrop-blur-md overflow-hidden">
         {/* Header */}
         <div className="flex items-center gap-2 px-4 h-11 border-b border-[var(--color-glass-border)] font-mono text-xs">
