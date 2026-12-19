@@ -44,8 +44,8 @@ export default function About() {
                 application designed to promote physical activity among university students.
               </p>
               <p>
-                My journey in tech is deeply rooted in systems and data. I'm continuously
-                expanding my skillset in database administration, Linux environments, 
+                My journey in tech is deeply rooted in systems and data. I&apos;m continuously
+                expanding my skillset in database administration, Linux environments, computer hardware (with 2 full system units built and set up from scratch),
                 and leveraging AI-assisted development and prompt engineering to optimize workflows.
                 I believe in learning by doing — every project is an opportunity to grow
                 and every challenge is a lesson in disguise.

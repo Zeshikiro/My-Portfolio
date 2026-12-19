@@ -23,7 +23,7 @@ const COMMANDS: Record<string, string> = {
 IT Student & Developer
 Lead Developer of STEP-UP AR App.`,
   skills:
-    "Core Competencies: MySQL, Ubuntu Linux, CLI, Prompt Engineering, AI-Assisted Dev, Git.",
+    "Core Competencies: MySQL, Ubuntu Linux, CLI, Computer Hardware (2 system unit builds), Prompt Engineering, AI-Assisted Dev, Git.",
   projects: `Featured:
  - STEP-UP (AR Step Tracker)
  - Project Website
@@ -46,7 +46,7 @@ export default function Terminal() {
     { id: 0, html: "Welcome to JRN OS v1.0.0" },
     {
       id: 1,
-      html: `Type <span class="text-[var(--color-accent-primary)]">'help'</span> to see available commands.`,
+      html: `Type <span class="text-[var(--color-accent-primary)]">help</span> to see available commands.`,
     },
   ]);
   const [input, setInput] = useState("");
@@ -76,7 +76,8 @@ export default function Terminal() {
 
   const handleCommand = (e: React.KeyboardEvent) => {
     if (e.key !== "Enter") return;
-    const cmd = input.trim().toLowerCase();
+    const raw = input.trim();
+    const cmd = raw.toLowerCase().replace(/^['"]|['"]$/g, "").replace(/^\//, "");
     setInput("");
 
     // Echo the prompt
@@ -127,7 +128,7 @@ export default function Terminal() {
       addLine(response);
     } else {
       addLine(
-        `Command not found: ${cmd}. Type <span class="text-[var(--color-accent-primary)]">'help'</span> for available commands.`
+        `Command not found: ${cmd}. Type <span class="text-[var(--color-accent-primary)]">help</span> for available commands.`
       );
     }
   };

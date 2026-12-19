@@ -49,7 +49,7 @@ export const ITEM_BY_ID = new Map(ITEMS.map((i) => [i.id, i]));
 
 /** Random facts shown by the poster. */
 export const FUN_FACTS = [
-  "John built and troubleshot a full system unit from scratch on Sept 30, 2026.",
+  "John has built, set up, and troubleshot 2 full system units from scratch.",
   "John's main lane is databases: MySQL, relational design and SQL querying.",
   "John daily-drives Linux (Ubuntu) and lives in the command line.",
   "John volunteers as Visual Media crew at his church.",

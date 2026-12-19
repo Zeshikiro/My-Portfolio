@@ -1,9 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Wrench, Code2, Database, TerminalSquare, Bot, FileText } from "lucide-react";
+import { Wrench, Cpu, Database, TerminalSquare, Bot } from "lucide-react";
 
-const SKILL_CATEGORIES = [
+type SkillItem = {
+  name: string;
+  color: string;
+  level: string;
+  width: number;
+};
+
+type SkillCategory = {
+  title: string;
+  subtitle?: string;
+  icon: typeof Database;
+  skills: SkillItem[];
+};
+
+const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Database Administration",
     icon: Database,
@@ -19,7 +33,16 @@ const SKILL_CATEGORIES = [
     skills: [
       { name: "Ubuntu Linux", color: "#E95420", level: "Proficient", width: 80 },
       { name: "Command Line (CLI)", color: "#38bdf8", level: "Proficient", width: 75 },
-      { name: "Computer Hardware", color: "#a78bfa", level: "Basic", width: 60 },
+    ],
+  },
+  {
+    title: "Computer Hardware",
+    subtitle: "2 full system units built & set up",
+    icon: Cpu,
+    skills: [
+      { name: "PC Assembly & Setup", color: "#a78bfa", level: "Proficient", width: 75 },
+      { name: "Hardware Troubleshooting", color: "#c084fc", level: "Proficient", width: 70 },
+      { name: "OS & Driver Config", color: "#818cf8", level: "Proficient", width: 75 },
     ],
   },
   {
@@ -46,6 +69,7 @@ const badgeColors: Record<string, string> = {
   Basic: "bg-[var(--color-accent-primary)]/15 text-[var(--color-accent-primary)]",
   Learning: "bg-[var(--color-accent-tertiary)]/15 text-[var(--color-accent-tertiary)]",
   Proficient: "bg-[var(--color-accent-secondary)]/15 text-[var(--color-accent-secondary)]",
+  Advanced: "bg-[var(--color-accent-primary)]/20 text-[var(--color-accent-primary)]",
 };
 
 export default function Skills() {
@@ -85,9 +109,16 @@ export default function Skills() {
                 variants={itemVariants}
                 className="bg-[var(--color-bg-primary)] border border-[var(--color-glass-border)] rounded-2xl p-8"
               >
-                <div className="flex items-center gap-3 mb-6 text-[var(--color-text-primary)]">
-                  <category.icon size={24} className="text-[var(--color-accent-primary)]" />
-                  <h3 className="font-heading font-bold text-xl">{category.title}</h3>
+                <div className="flex items-start gap-3 mb-6 text-[var(--color-text-primary)]">
+                  <category.icon size={24} className="text-[var(--color-accent-primary)] mt-0.5 shrink-0" />
+                  <div>
+                    <h3 className="font-heading font-bold text-xl">{category.title}</h3>
+                    {category.subtitle && (
+                      <p className="text-xs font-mono text-[var(--color-text-muted)] mt-1">
+                        {category.subtitle}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <div className="space-y-6">

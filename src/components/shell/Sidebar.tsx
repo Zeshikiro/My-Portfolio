@@ -150,7 +150,7 @@ export default function Sidebar({ onNavigate, onClose }: SidebarProps) {
         <div className="px-5 py-4 border-t border-[var(--color-glass-border)] space-y-4">
           <motion.a
             variants={itemVariants}
-            href="/Jrn_Resume-9-21-2026.pdf"
+            href="/John_Ryan_Nicolas_Resume.pdf"
             download
             className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-medium border border-[var(--color-accent-secondary)]/60 text-[var(--color-accent-secondary)] hover:bg-[var(--color-accent-secondary)] hover:text-white transition-colors"
           >
