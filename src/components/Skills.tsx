@@ -54,7 +54,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     subtitle: "2 full system units built & set up",
     icon: Cpu,
     skills: [
-      { name: "PC Assembly", color: "#a78bfa", width: 95 },
+      { name: "PC Assembly", color: "#a78bfa", width: 78 },
       { name: "Hardware Troubleshooting", color: "#c084fc", width: 69 },
     ],
   },
